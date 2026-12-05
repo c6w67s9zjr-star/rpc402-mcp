@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      keyfile:
+        type: string
+        description: Path to the x402 payer keyfile (omit for demo mode)
+      payNetwork:
+        type: string
+        enum: [base, solana, polygon]
+        default: base
+        description: Settlement network preference
+      demo:
+        type: boolean
+        default: false
+        description: Demo mode against a local DEMO_MODE=1 instance (no payment)
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['src/index.js'],
+      env: {
+        RPC402_KEYFILE: config.keyfile || '',
+        RPC402_PAY_NETWORK: config.payNetwork || 'base',
+        MCP_DEMO: config.demo ? '1' : ''
+      }
+    })

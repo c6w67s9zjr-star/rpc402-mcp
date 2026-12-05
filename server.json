@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-16/server.schema.json",
+  "name": "online.zero-orbit/rpc402-mcp",
+  "description": "RPC402: composed on-chain reads (balances, chain status, tx, logs) - $0.002 USDC per call via x402.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "rpc402-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RPC402_KEYFILE",
+          "description": "Path to payer keyfile (0x EVM private-key text, Solana CLI keypair JSON, or base58 secret). Required unless MCP_DEMO=1.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "RPC402_PAY_NETWORK",
+          "description": "Settlement network preference: base (default), solana, or polygon. Must match keyfile type.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RPC402_BASE_URL",
+          "description": "API base URL override.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "MCP_DEMO",
+          "description": "Set to 1 for demo mode against a local DEMO_MODE=1 instance (no payment).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
