@@ -1,6 +1,6 @@
 {
   "name": "rpc402-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "MCP server for RPC402 — composed on-chain reads (token balance, wallet snapshot, chain status, tx lookup, event logs) paid per call in USDC via x402.",
   "type": "module",
   "license": "MIT",

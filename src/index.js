@@ -38,10 +38,10 @@ function getCtx() {
   return ctxPromise;
 }
 
-const server = new McpServer({ name: "rpc402-mcp", version: "1.0.2" });
+const server = new McpServer({ name: "rpc402-mcp", version: "1.0.3" });
 
 const chainEnum = z
-  .enum(["ethereum", "solana", "base", "polygon", "arbitrum", "bsc"])
+  .enum(["ethereum", "solana", "base", "polygon", "arbitrum", "bsc", "optimism", "avalanche", "robinhood", "monad", "sonic", "berachain", "sei", "hyperevm", "megaeth"])
   .describe("Chain to READ (settlement network is separate, configured by env)");
 
 function tool(name, path, description, inputSchema) {
